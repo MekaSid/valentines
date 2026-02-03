@@ -1,0 +1,185 @@
+:root {
+  --valentine-pink: #f8b4c4;
+  --valentine-red: #c41e3a;
+  --valentine-dark: #8b1538;
+  --valentine-bg: #fff5f7;
+  --valentine-card: #ffffff;
+  --foreground: #2d1b2e;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--valentine-bg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Valentine card and buttons */
+.valentine-page {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.valentine-card {
+  background: var(--valentine-card);
+  border-radius: 40px;
+  box-shadow: 0 14px 56px rgba(196, 30, 58, 0.15);
+  padding: 80px 72px;
+  max-width: 700px;
+  width: 100%;
+  text-align: center;
+  border: 4px solid var(--valentine-pink);
+}
+
+.valentine-heading {
+  font-family: var(--font-display), cursive;
+  font-size: clamp(2.75rem, 7.5vw, 4rem);
+  color: var(--valentine-dark);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.valentine-signature {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.125rem;
+  color: var(--valentine-dark);
+  opacity: 0.85;
+  margin-bottom: 48px;
+}
+
+.valentine-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.valentine-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 48px;
+  border-radius: 999px;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.valentine-btn-yes {
+  background: var(--valentine-red);
+  color: white;
+  cursor: pointer;
+}
+
+.valentine-btn-yes:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px rgba(196, 30, 58, 0.4);
+}
+
+.valentine-btn-no-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.valentine-btn-no-hover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+  border-radius: 999px;
+}
+
+.valentine-btn-no-wrapper:hover .valentine-btn-no-hover-img {
+  opacity: 1;
+}
+
+.valentine-btn-no {
+  background: var(--valentine-pink);
+  color: var(--valentine-dark);
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+@media (max-width: 480px) {
+  .valentine-card {
+    padding: 56px 40px;
+  }
+
+  .valentine-heading {
+    margin-bottom: 48px;
+  }
+}
+
+/* Yes / success page */
+.valentine-yes-card {
+  max-width: 600px;
+}
+
+.valentine-yes-heading {
+  font-family: var(--font-display), cursive;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  color: var(--valentine-dark);
+  margin-bottom: 32px;
+}
+
+.valentine-gif-placeholder {
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(
+    135deg,
+    var(--valentine-pink) 0%,
+    rgba(248, 180, 196, 0.5) 100%
+  );
+  border: 3px dashed var(--valentine-red);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.valentine-gif-label {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.25rem;
+  color: var(--valentine-dark);
+  opacity: 0.8;
+}
+
+.valentine-back {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--valentine-red);
+}
+
+.valentine-back:hover {
+  text-decoration: underline;
+}
